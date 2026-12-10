@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Think Before You Click: Training Demo</title>
+<meta name="claude:search" content="A full cybersecurity awareness training module page for college students, covering phishing, password safety and privacy, with an interactive demo. Learners work through three Would You Click scenarios (phishing email, password setup, social media privacy), pick A, B or C, and get instant feedback on warning signs. Looks like a short e-learning module or quiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#14213d;--mut:#5b6478;--line:#d9deea;--acc:#0b6e8a;--acc-ink:#fff;--ok:#1d7a46;--okbg:#e3f4ea;--bad:#b3261e;--badbg:#fde8e6;--warn:#fff1c2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1626;--card:#18223a;--ink:#e8ecf6;--mut:#9aa6c0;--line:#2c3856;--acc:#4cc2e0;--acc-ink:#07202a;--ok:#6fdc9b;--okbg:#14352366;--bad:#ff9b94;--badbg:#44181766;--warn:#5a4a12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1626;--card:#18223a;--ink:#e8ecf6;--mut:#9aa6c0;--line:#2c3856;--acc:#4cc2e0;--acc-ink:#07202a;--ok:#6fdc9b;--okbg:#14352366;--bad:#ff9b94;--badbg:#44181766;--warn:#5a4a12;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+.tag{font-size:12px;letter-spacing:.12em;font-weight:700;color:var(--acc);text-transform:uppercase}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.1;margin:6px 0 10px}
+h2{font-size:20px;margin:0 0 8px}
+p{margin:0 0 12px}
+.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.bar{display:flex;gap:6px;margin:14px 0}
+.bar i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.bar i.on{background:var(--acc)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--acc);color:var(--acc-ink);border:0;border-radius:10px;padding:12px 20px;font-weight:700}
+.btn:disabled{opacity:.4;cursor:default}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:14px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.why{display:block;margin-top:6px;font-size:14px;color:var(--mut)}
+.mail{border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+.mail .h{background:var(--bg);padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.mail .b{padding:14px}
+.fake{display:inline-block;background:#c0392b;color:#fff;border-radius:6px;padding:8px 14px;font-weight:700;font-size:14px}
+.sms{background:var(--bg);border-radius:16px;padding:12px 14px;max-width:90%}
+.flag.show{background:var(--warn);outline:2px solid #e0a800;border-radius:4px}
+.flags{display:none;margin-top:12px;font-size:14px}
+.flags.show{display:block}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+textarea{width:100%;box-sizing:border-box;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:70px}
+ol.h{padding-left:20px;margin:10px 0}
+.score{font-size:44px;font-weight:800;color:var(--acc)}
+.hero{padding:28px 0 8px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;letter-spacing:.08em}
+a.btn{display:inline-block;text-decoration:none}
+section{margin:36px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.grid .card{margin:0}
+ul.l{padding-left:20px;margin:8px 0 0}ul.l li{margin:4px 0}
+.call{border-left:4px solid var(--ok);background:var(--okbg);border-radius:8px;padding:12px 14px;margin-top:14px}
+.warn{border-left:4px solid #e0a800;background:var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:15px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px;font-size:15px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+#app h1{font-size:28px}
+details.card{padding:0;margin:10px 0}summary{cursor:pointer;padding:14px 18px;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}summary small{color:var(--acc);font-weight:700;margin-left:6px}.dt{padding:0 18px 16px}.q{border-left:4px solid var(--acc);padding:6px 12px;margin-top:12px;font-style:italic}
+.lk{display:flex;gap:6px;margin:6px 0 16px}.lk button{flex:1;padding:10px 0;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}.lk button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><div class="tag">Cyber awareness training</div><h1>Think before you click</h1><p class="mut">Cybersecurity Awareness for College Students. Protect your information, recognize online threats, and build safer everyday habits.</p><div class="chips"><span>PHISHING</span><span>PASSWORD SAFETY</span><span>ONLINE PRIVACY</span></div><a class="btn" href="#demo">Jump to the demo</a></header>
+<section><div class="tag">Module description</div><h2>Who this training is for</h2><div class="grid"><div class="card"><b>Audience</b><p class="mut" style="margin:6px 0 0">College students who use computers and smartphones for schoolwork, communication, banking, and social media.</p></div><div class="card"><b>Purpose</b><p class="mut" style="margin:6px 0 0">Help students recognize common online threats and make safer choices when using technology every day.</p></div><div class="card"><b>Why it matters</b><ul class="l mut"><li>Students use many connected accounts</li><li>One mistake can expose private information</li><li>Small habits reduce everyday risk</li></ul></div></div></section>
+<section><div class="tag">Learning objectives</div><h2>By the end, you will be able to</h2><div class="card"><ul class="l"><li>Identify common warning signs of phishing emails, suspicious links, and online scams</li><li>Explain why strong, unique passwords and multi-factor authentication matter</li><li>Recognize how oversharing personal information online creates security risks</li><li>Take the right steps after encountering or accidentally interacting with a suspicious message or link</li><li>Know how and where to report potential cybersecurity threats</li></ul></div></section>
+<section><div class="tag">Module outline</div><h2>Five sections, 45 minutes</h2><div id="mod"></div></section>
+<section><div class="tag">Behavioral focus</div><h2>Changing habits, not just teaching facts</h2><div class="grid"><div class="card"><b>Realistic examples</b><p class="mut" style="margin:6px 0 0">Emails, messages, and social posts students actually see.</p></div><div class="card"><b>Slow down</b><p class="mut" style="margin:6px 0 0">Pause before clicking or answering messages that create urgency.</p></div><div class="card"><b>Safer habits</b><p class="mut" style="margin:6px 0 0">Different passwords, MFA, and limited personal information online.</p></div><div class="card"><b>Report without fear</b><p class="mut" style="margin:6px 0 0">Mistakes and suspicious activity are reported without embarrassment or fear of trouble.</p></div></div></section>
+<section id="demo"><div class="tag">Training demo</div><h2>Would you click?</h2><p class="mut">Try four realistic scenarios and choose the safest response.</p><div class="card" id="app"></div></section>
+<section><div class="tag">Pre- and post-training assessment</div><h2>Survey</h2><p class="mut">Students take the same survey before and after the training, and the responses are compared to see whether confidence and understanding improved. Rate each statement from 1 (strongly disagree) to 5 (strongly agree).</p><div class="card" id="sv"></div></section>
+<p class="mut" style="text-align:center">Think before you click.</p>
+</main>
+<script>
+var S=[
+{t:"Scenario 1 · Phishing",q:"You receive this message that appears to come from your college. What would you do?",
+ view:function(){return '<div class="mail"><div class="h"><div><b>From:</b> <span class="flag">Student Accounts &lt;support@college-help-desk.co&gt;</span></div><div><b>Subject:</b> Student account alert</div></div><div class="b"><p class="flag">Your student account will be locked today unless you verify your information using the link below.</p><span class="fake flag">VERIFY ACCOUNT</span></div></div>'},
+ o:[["Click the link and enter your information.",0,"The link may lead to a fake sign-in page that steals your password."],["Reply to the email to ask if it is real.",0,"A scammer controls that address, so they will just say yes. Verify through a channel you trust."],["Do not click. Visit the college website yourself.",1,"Correct. Open the official site or app on your own, and report the message."]],
+ f:["Sender address looks slightly wrong (not your college’s domain)","“Locked today” creates urgency","A link asks you to sign in or verify information"]},
+{t:"Scenario 2 · Password safety",q:"You are signing up for a new streaming service. Which plan keeps your accounts safest?",
+ view:function(){return '<div class="mail"><div class="b"><b>Create your password</b><p class="mut" style="margin:6px 0 0">Your email: you@college.edu</p></div></div>'},
+ o:[["Reuse my usual password so I won’t forget it.",0,"If one site is breached, attackers try that password everywhere."],["Add a 1 to the end of my old password.",0,"Small tweaks are easy to guess and still tie your accounts together."],["Use a long, unique password saved in a password manager, and turn on MFA.",1,"Correct. Unique passwords limit damage, and MFA blocks most stolen-password logins."]],
+ f:[]},
+{t:"Scenario 3 · Online privacy",q:"You want to post a photo from your dorm move-in day. What is the safest approach?",
+ view:function(){return '<div class="mail"><div class="b"><p style="margin:0"><b>New post</b> · 📍 <span class="flag">Live location: Maple Hall, Room 214</span></p><p class="mut" style="margin:6px 0 0">Visible to: <span class="flag">Public</span></p></div></div>'},
+ o:[["Post it publicly with my live location so friends can find me.",0,"Strangers can learn where you live and when you are away."],["Post it, then delete it later if I change my mind.",0,"Posts can be copied or saved before you delete them."],["Check who can see it, turn off the location tag, and then post.",1,"Correct. Review privacy settings before you share."]],
+ f:["Live location is shared publicly","Audience is set to everyone"]},
+{t:"Scenario 4 · Reporting",q:"You tapped a link in a text and typed in your college password before realizing it looked fake. What do you do?",
+ view:function(){return '<div class="sms">Your parking permit expired. Renew now to avoid a fine: <span class="flag">campus-permit-renew.co/login</span></div>'},
+ o:[["Say nothing and hope it was harmless.",0,"Waiting gives an attacker more time to use your account."],["Delete the text and move on.",0,"Deleting hides the evidence but does not secure your account."],["Stop interacting, contact IT support right away, and follow their instructions.",1,"Correct. Fast reporting limits damage, and nobody should feel embarrassed to do it."]],
+ f:["Unexpected message with a fine or deadline","The link is not an official college address"]}
+];
+var i=-1,score=0,app=document.getElementById("app");
+function bar(n){var h='<div class="bar">';for(var k=0;k<S.length;k++)h+='<i class="'+(k<=n?'on':'')+'"></i>';return h+'</div>'}
+function intro(){app.innerHTML='<div class="tag">Cyber awareness training · Demo</div><h1>Think before you click</h1><p class="mut">A short interactive demo for college students. Work through four everyday scenarios, choose the safest response, and learn the warning signs.</p><div class="card"><h2>What you will practice</h2><ol class="h"><li>Spotting phishing messages</li><li>Protecting accounts with strong sign-in habits</li><li>Sharing personal information safely</li></ol><p class="mut">Takes about 3 minutes. Nothing is saved or sent anywhere.</p></div><button class="btn" id="go">Start the demo</button>';
+document.getElementById("go").onclick=function(){i=0;score=0;scene()}}
+function shuf(a){a=a.slice();for(var n=a.length-1;n>0;n--){var r=Math.floor(Math.random()*(n+1)),t=a[n];a[n]=a[r];a[r]=t}return a}
+function scene(){var s=Object.assign({},S[i]);s.o=shuf(S[i].o);
+app.innerHTML=bar(i)+'<div class="tag">'+s.t+'</div><h2 style="margin-top:6px">'+s.q+'</h2><div class="card">'+s.view()+'</div><div id="opts"></div><div class="flags card" id="fl"></div><div class="row" style="margin-top:14px"><span class="mut" id="msg">Choose A, B, or C.</span><button class="btn" id="nx" disabled>'+(i<S.length-1?'Next scenario':'See results')+'</button></div>';
+var box=document.getElementById("opts"),L="ABC";
+s.o.forEach(function(o,k){var b=document.createElement("button");b.className="opt";b.innerHTML='<b>'+L[k]+'</b><span>'+o[0]+'</span>';
+b.onclick=function(){var all=box.children;
+for(var j=0;j<all.length;j++){all[j].disabled=true;var oo=s.o[j];var c=oo[1]?"ok":(j==k?"no":"");if(c)all[j].classList.add(c);
+if(oo[1]||j==k){all[j].lastChild.insertAdjacentHTML("beforeend",'<span class="why">'+oo[2]+'</span>')}}
+if(o[1])score++;
+document.getElementById("msg").textContent=o[1]?"Safest choice ✓":"Not the safest choice";
+var fl=document.getElementById("fl");
+if(s.f.length){fl.innerHTML='<b>Warning signs you could have noticed</b><ul style="margin:8px 0 0;padding-left:20px">'+s.f.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul>';fl.classList.add("show")}
+document.querySelectorAll(".flag").forEach(function(e){e.classList.add("show")});
+document.getElementById("nx").disabled=false};
+box.appendChild(b)});
+document.getElementById("nx").onclick=function(){i++;i<S.length?scene():done()};app.scrollIntoView()}
+function done(){var H=["Check unfamiliar links","Use unique passwords","Turn on MFA","Think before posting","Report suspicious messages"];
+app.innerHTML='<div class="tag">Key takeaway</div><h1>Pause. Check. Protect.</h1><div class="card"><div class="score">'+score+' / '+S.length+'</div><p class="mut" style="margin:0">scenarios answered with the safest choice</p></div><div class="card"><h2>5 safer habits</h2><ol class="h">'+H.map(function(h){return"<li>"+h+"</li>"}).join("")+'</ol></div><div class="card"><h2>What is one online habit you will change?</h2><textarea placeholder="Type your answer (not saved or shared)"></textarea></div><button class="btn" id="re">Restart demo</button>';
+document.getElementById("re").onclick=intro;app.scrollIntoView()}
+var M=[["Section 1","Introduction to Cybersecurity Awareness",3,"Cybersecurity is not just a business problem. Students can be targeted through everyday activities like checking email, using social media, shopping online, and accessing school accounts.",["Short explanation of cybersecurity and common online threats"],"Have you ever received an email or text that seemed suspicious but you weren’t sure if it was real?"],
+["Section 2","Phishing and Suspicious Links",12,"Phishing tricks people into sharing personal information, clicking a harmful link, or opening a dangerous attachment. Messages can look legitimate and use urgent language to pressure you into acting fast.",["Show examples of suspicious emails and messages","Point out warning signs: unfamiliar senders, spelling mistakes, unexpected attachments, suspicious links, requests for personal information","Judge two example messages: legitimate or suspicious?","Discuss what you noticed and why it matters"],"If you received an email saying your college account would be locked unless you clicked a link immediately, what would you do?"],
+["Section 3","Password and Account Protection",12,"Reusing a password puts every account at risk. Strong, unique passwords and multi-factor authentication (MFA) make it much harder for someone else to get in.",["Weak versus strong passwords","Why not to reuse passwords across school, banking, and social media","Password managers: create and store different passwords securely","How MFA adds another layer of protection","Examples of weak habits, and how to improve them"],"What could happen if someone gained access to one account where you reused the same password?"],
+["Section 4","Online Privacy and Oversharing",8,"Birthdays, locations, school details, and daily routines seem harmless, but shared publicly they can make you easier to target or help someone get into your accounts.",["How oversharing creates cybersecurity and privacy risks","Examples of posts that reveal too much","Identify what you would avoid sharing publicly","Privacy settings and who can see your posts"],"What is one piece of information you would avoid posting publicly, and why?"],
+["Section 5","Reporting and Responding to Threats",8,"Spotting a threat matters, and so does knowing what to do next. After a suspicious message or an accidental click, stop interacting and report it as soon as possible.",["What to do with a suspicious email or text","Reporting phishing through the college’s official IT or security process","If you click a suspicious link or share information, contact IT support immediately and follow their instructions","Scenario: a student accidentally clicks a suspicious link. What are the steps?"],"If you accidentally clicked a suspicious link, would you report it right away? Why is reporting important?"]];
+document.getElementById("mod").innerHTML=M.map(function(m,k){return '<details class="card"'+(k==0?' open':'')+'><summary>'+m[0]+': '+m[1]+'<small>'+m[2]+' min</small></summary><div class="dt"><p>'+m[3]+'</p><ul class="l mut">'+m[4].map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul><div class="q">'+m[5]+'</div></div></details>'}).join("");
+var Q=["I feel confident identifying phishing emails and suspicious messages.","I understand why using strong, unique passwords for my accounts is important.","I know how to recognize suspicious links and attachments before interacting with them.","I understand how sharing too much personal information online can create security risks.","I know what steps to take if I receive a suspicious email or accidentally click a harmful link.","I feel comfortable reporting a possible cybersecurity threat to the appropriate person or department."],A=[];
+function sv(){var e=document.getElementById("sv"),n=A.filter(Boolean).length;
+e.innerHTML=Q.map(function(q,k){return '<b>'+(k+1)+'. '+q+'</b><div class="lk">'+[1,2,3,4,5].map(function(v){return '<button data-q="'+k+'" data-v="'+v+'" class="'+(A[k]==v?'on':'')+'">'+v+'</button>'}).join("")+'</div>'}).join("")+'<p class="mut" style="font-size:13px">1 Strongly disagree · 2 Disagree · 3 Neutral · 4 Agree · 5 Strongly agree</p><b>7. What is one thing you would change or improve about your online habits to better protect yourself?</b><textarea style="margin-top:8px" placeholder="Type your answer (not saved or shared)"></textarea><p class="mut" style="margin:12px 0 0" id="av">'+(n==Q.length?'Your average rating: <b>'+(A.reduce(function(a,b){return a+b},0)/Q.length).toFixed(1)+' / 5</b>':n+' of '+Q.length+' rated')+'</p>';
+e.querySelectorAll(".lk button").forEach(function(b){b.onclick=function(){var t=e.querySelector("textarea").value;A[+b.dataset.q]=+b.dataset.v;sv();e.querySelector("textarea").value=t}})}
+sv();
+intro();
+</script>
+</body>
+</html>
